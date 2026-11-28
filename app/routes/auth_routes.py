@@ -23,7 +23,8 @@ def build_flow():
     return Flow.from_client_config(
         CLIENT_SECRET_JSON,
         scopes=SCOPES,
-        redirect_uri=REDIRECT_URI
+        redirect_uri=REDIRECT_URI,
+        autogenerate_code_verifier=False
     )
 
 @router.get("/google")
