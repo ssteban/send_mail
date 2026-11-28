@@ -28,3 +28,11 @@ async def status():
         "service": "MailService",
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
+
+
+@app.head("/salud")
+def salud():
+    return {"status": "success", "message": "OK"}
+
+
+
