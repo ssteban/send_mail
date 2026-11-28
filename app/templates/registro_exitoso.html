@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e1a">
+    <title>Registro exitoso | MailService</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #080e1a;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #243044;
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .version {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .card {
+            background: #111b2c;
+            border: 1px solid #243044;
+            border-radius: 18px;
+            padding: 35px 24px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #123524;
+            color: #4ade80;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .account {
+            background: #080e1a;
+            border: 1px solid #243044;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 25px 0;
+        }
+
+        .account span {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .account strong {
+            color: #60a5fa;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #4ade80;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .note {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #243044;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header>
+            <div class="brand">MailService</div>
+            <div class="version">OAuth 2.0</div>
+        </header>
+
+        <section class="card">
+
+            <div class="success-icon">
+                <svg width="45" height="45"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m8 12 3 3 5-6"/>
+                </svg>
+            </div>
+
+            <h1>¡Registro exitoso!</h1>
+
+            <p class="description">
+                Tu cuenta de correo ha sido vinculada
+                correctamente al servicio.
+            </p>
+
+            <div class="account">
+                <span>Cuenta registrada</span>
+                <strong>{{USER_EMAIL}}</strong>
+            </div>
+
+            <div class="status">
+                <span class="dot"></span>
+                Cuenta autorizada correctamente
+            </div>
+
+            <button onclick="cerrarPagina()">
+                Aceptar y cerrar
+            </button>
+
+            <p class="note">
+                Ya puedes utilizar esta cuenta para
+                enviar correos mediante la API.
+            </p>
+
+        </section>
+
+        <footer>
+            MailService &middot;
+            Infraestructura de correo electrónico
+        </footer>
+
+    </main>
+
+    <script>
+        function cerrarPagina() {
+            window.close();
+
+            setTimeout(function () {
+                window.location.replace("/");
+            }, 300);
+        }
+    </script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, HTMLResponse
+from html import escape
+from pathlib import Path
 from google_auth_oauthlib.flow import Flow
 from ..db.query import QuerySendEmail
 from dotenv import load_dotenv
@@ -9,6 +11,8 @@ from datetime import datetime, timezone
 
 router = APIRouter()
 load_dotenv()
+
+TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
 
 CLIENT_SECRET_JSON = json.loads(os.getenv("CLIENT_SECRET_JSON"))
 SCOPES = [
@@ -83,6 +87,18 @@ async def auth_callback(request: Request):
     db = QuerySendEmail()
     db.supabase.table("tokens_email").upsert(token_data).execute()
 
-    return {"message": f"Usuario {user_email} registrado correctamente."}
+    html_content = (
+        TEMPLATES_DIR / "registro_exitoso.html"
+    ).read_text(encoding="utf-8")
 
+    html_content = html_content.replace(
+        "{{USER_EMAIL}}",
+        escape(user_email)
+    )
+
+    return HTMLResponse(
+        content=html_content,
+        status_code=200,
+        headers={"Cache-Control": "no-store"}
+    )
 

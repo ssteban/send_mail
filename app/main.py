@@ -21,6 +21,7 @@ async def root():
         BASE_DIR / "templates" / "index.html",
         media_type="text/html"
     )
+
 @app.get("/status", tags=["System"])
 async def status():
     return {
@@ -28,7 +29,6 @@ async def status():
         "service": "MailService",
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
-
 
 @app.head("/salud")
 def salud():
