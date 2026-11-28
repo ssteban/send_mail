@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e1a">
+    <title>MailService API</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #080e1a;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #243044;
+            padding-bottom: 20px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .version {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 0 40px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            display: grid;
+            place-items: center;
+            background: #14243d;
+            color: #60a5fa;
+            border-radius: 20px;
+            margin: 0 auto 24px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 48px);
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #4ade80;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 12px #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .4;
+            }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: #111b2c;
+            border: 1px solid #243044;
+            border-radius: 14px;
+            padding: 24px;
+            transition: border-color .2s;
+        }
+
+        .card:hover {
+            border-color: #60a5fa;
+        }
+
+        .card span {
+            display: block;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 35px 0;
+        }
+
+        .button {
+            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity .2s;
+        }
+
+        .button:hover {
+            opacity: .8;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .secondary {
+            background: #111b2c;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid #243044;
+            padding-top: 24px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 35px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dot {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header>
+            <div class="brand">MailService</div>
+            <div class="version">API REST</div>
+        </header>
+
+        <section class="hero">
+
+            <div class="logo">
+                <svg width="42" height="42"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m2 6 10 7 10-7"/>
+                </svg>
+            </div>
+
+            <h1>MailService API</h1>
+
+            <p class="description">
+                Servicio centralizado de envío de correo electrónico.
+                <br>
+                Integración mediante API REST y autenticación OAuth 2.0.
+            </p>
+
+            <div class="status">
+                <span class="dot"></span>
+                Servidor operativo
+            </div>
+
+        </section>
+
+        <section class="grid">
+
+            <article class="card">
+                <span>Autenticación</span>
+                <h2>OAuth 2.0</h2>
+            </article>
+
+            <article class="card">
+                <span>Proveedor</span>
+                <h2>Gmail API</h2>
+            </article>
+
+            <article class="card">
+                <span>Formatos soportados</span>
+                <h2>HTML / Texto</h2>
+            </article>
+
+            <article class="card">
+                <span>Framework</span>
+                <h2>FastAPI</h2>
+            </article>
+
+        </section>
+
+        <nav class="actions">
+            <a href="/docs" class="button primary">
+                Documentación API
+            </a>
+
+            <a href="/status" class="button secondary">
+                Estado del servicio
+            </a>
+        </nav>
+
+        <footer>
+            MailService &middot; Infraestructura de correo electrónico
+        </footer>
+
+    </main>
+</body>
+</html>
